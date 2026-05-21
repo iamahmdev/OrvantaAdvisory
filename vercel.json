@@ -1,0 +1,10 @@
+{
+    "buildCommand": "cd orvanta-journey/frontend && npm install && npm run build",
+    "outputDirectory": "orvanta-journey/frontend/dist",
+    "rewrites": [
+        {
+            "source": "/(.*)",
+            "destination": "/index.html"
+        }
+    ]
+}
