@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useUser } from "@clerk/clerk-react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,18 +13,18 @@ import {
 import { Briefcase } from "lucide-react";
 
 const MyBookings = () => {
-  const { user } = useUser();
+  const userEmail = localStorage.getItem("userEmail") || "";
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchBookings();
-  }, [user]);
+  }, []);
 
   const fetchBookings = async () => {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/bookings/my-bookings?clerkUserId=${user?.id}`,
+        `${import.meta.env.VITE_API_URL}/api/bookings/my-bookings?clerkUserId=${userEmail}`,
       );
       const data = await response.json();
 

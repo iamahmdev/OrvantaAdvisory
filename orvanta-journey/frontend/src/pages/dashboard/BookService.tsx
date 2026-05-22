@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useUser } from "@clerk/clerk-react";
 import { loadStripe } from "@stripe/stripe-js";
 import {
   Elements,
@@ -28,8 +27,10 @@ const BookingForm = () => {
   const stripe = useStripe();
   const elements = useElements();
   const navigate = useNavigate();
-  const { user } = useUser();
   const { toast } = useToast();
+
+  const userEmail = localStorage.getItem("userEmail") || "";
+  const userName = localStorage.getItem("userName") || "";
 
   const [hours, setHours] = useState(1);
   const [companyName, setCompanyName] = useState("");
@@ -70,7 +71,7 @@ const BookingForm = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           hours,
-          clerkUserId: user?.id,
+          clerkUserId: userEmail,
         }),
       });
 
@@ -109,8 +110,8 @@ const BookingForm = () => {
           payment_method: {
             card: elements.getElement(CardElement)!,
             billing_details: {
-              email: user?.primaryEmailAddress?.emailAddress,
-              name: `${user?.firstName} ${user?.lastName}`,
+              email: userEmail,
+              name: userName,
             },
           },
         },
@@ -131,8 +132,8 @@ const BookingForm = () => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            clerkUserId: user?.id,
-            userEmail: user?.primaryEmailAddress?.emailAddress,
+            clerkUserId: userEmail,
+            userEmail: userEmail,
             companyName,
             jobPosition,
             hours,

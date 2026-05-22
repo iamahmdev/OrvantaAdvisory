@@ -1,5 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
-import { useClerk } from "@clerk/clerk-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Home, Briefcase, List, Receipt, User, LogOut, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -17,10 +16,15 @@ const navItems = [
 
 const Sidebar = ({ onClose }: SidebarProps) => {
   const location = useLocation();
-  const { signOut } = useClerk();
+  const navigate = useNavigate();
 
   const handleLogout = () => {
-    signOut();
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("userName");
+    localStorage.removeItem("userCompany");
+    localStorage.removeItem("paymentCompleted");
+    navigate("/sign-in");
   };
 
   return (
